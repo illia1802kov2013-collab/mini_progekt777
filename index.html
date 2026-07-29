@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f5f7fb;
+padding:30px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+gap:20px;
+}
+
+.card{
+background:#fff;
+border-radius:16px;
+box-shadow:0 5px 18px rgba(0,0,0,.08);
+overflow:hidden;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 25px;
+font-size:22px;
+font-weight:bold;
+color:#333;
+border-bottom:1px solid #ececec;
+}
+
+.header i{
+color:#9097a5;
+font-size:20px;
+cursor:pointer;
+}
+
+.list{
+list-style:none;
+}
+
+.list li{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 25px;
+border-bottom:1px solid #efefef;
+transition:.3s;
+}
+
+.list li:last-child{
+border:none;
+}
+
+.list li:hover{
+background:#fafbff;
+}
+
+.left{
+display:flex;
+align-items:center;
+gap:14px;
+font-size:17px;
+color:#444;
+}
+
+.left i{
+font-size:22px;
+}
+
+.pdf{
+color:#ff5c5c;
+}
+
+.img{
+color:#4f8dfd;
+}
+
+.html{
+color:#20b870;
+}
+
+.zip{
+color:#f2a531;
+}
+
+.right{
+display:flex;
+align-items:center;
+gap:18px;
+color:#9aa3b0;
+font-size:18px;
+}
+
+.right i{
+cursor:pointer;
+transition:.3s;
+}
+
+.right i:hover{
+color:#3b82f6;
+}
+
+.status{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:100%;
+}
+
+.status-left{
+display:flex;
+align-items:center;
+gap:14px;
+font-size:17px;
+color:#444;
+}
+
+.status-left i{
+font-size:20px;
+color:#ff4d4d;
+}
+
+.gray{
+color:#b9c0cb !important;
+}
+
+.badge{
+padding:7px 14px;
+border-radius:25px;
+font-size:14px;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.success{
+background:#e8f9ed;
+color:#25a84a;
+}
+
+.process{
+background:#edf3ff;
+color:#4b78ff;
+}
+
+.warning{
+background:#fff5d7;
+color:#d39b00;
+}
+
+/* ==================== ПК ==================== */
+
+@media (min-width:1025px){
+
+body{
+    padding:30px;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.header{
+    font-size:22px;
+}
+
+.left,
+.status-left{
+    font-size:17px;
+}
+
+.left i{
+    font-size:22px;
+}
+
+.badge{
+    font-size:14px;
+}
+
+}
+
+/* ==================== Планшет ==================== */
+
+@media (min-width:768px) and (max-width:1024px){
+
+body{
+    padding:20px;
+}
+
+.container{
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.card{
+    border-radius:14px;
+}
+
+.header{
+    padding:18px 20px;
+    font-size:20px;
+}
+
+.header i{
+    font-size:18px;
+}
+
+.list li{
+    padding:16px 20px;
+}
+
+.left{
+    gap:12px;
+    font-size:15px;
+}
+
+.left i{
+    font-size:20px;
+}
+
+.right{
+    gap:14px;
+    font-size:16px;
+}
+
+.status-left{
+    gap:12px;
+    font-size:15px;
+}
+
+.status-left i{
+    font-size:18px;
+}
+
+.badge{
+    padding:6px 12px;
+    font-size:13px;
+}
+
+}
+
+/* ==================== Телефон ==================== */
+
+@media (max-width:767px){
+
+body{
+    padding:15px;
+}
+
+.container{
+    grid-template-columns:1fr;
+    gap:15px;
+}
+
+.header{
+    padding:16px;
+    font-size:18px;
+}
+
+.header i{
+    font-size:17px;
+}
+
+.list li{
+    padding:14px 16px;
+}
+
+.left,
+.status-left{
+    font-size:14px;
+}
+
+.left i,
+.status-left i{
+    font-size:18px;
+}
+
+.right{
+    gap:12px;
+    font-size:15px;
+}
+
+.badge{
+    padding:5px 10px;
+    font-size:12px;
+}
+
+/* Якщо текст не поміщається */
+.status{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="header">
+<span>Файли та завантаження</span>
+<i class="fa-regular fa-folder"></i>
+</div>
+
+<ul class="list">
+
+<li>
+<div class="left">
+<i class="fa-regular fa-file-pdf pdf"></i>
+Технічне_завдання.pdf
+</div>
+
+<div class="right">
+<i class="fa-solid fa-download"></i>
+<i class="fa-regular fa-trash-can"></i>
+</div>
+</li>
+
+<li>
+<div class="left">
+<i class="fa-regular fa-file-image img"></i>
+Макет_дизайну.png
+</div>
+
+<div class="right">
+<i class="fa-solid fa-download"></i>
+<i class="fa-regular fa-trash-can"></i>
+</div>
+</li>
+
+<li>
+<div class="left">
+<i class="fa-regular fa-file-code html"></i>
+index.html
+</div>
+
+<div class="right">
+<i class="fa-solid fa-download"></i>
+<i class="fa-regular fa-trash-can"></i>
+</div>
+</li>
+
+<li>
+<div class="left">
+<i class="fa-regular fa-file-zipper zip"></i>
+Архів_проєкту.zip
+</div>
+
+<div class="right">
+<i class="fa-solid fa-download"></i>
+<i class="fa-regular fa-trash-can"></i>
+</div>
+</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<div class="header">
+<span>Статус систем та завдань</span>
+<i class="fa-solid fa-list"></i>
+</div>
+
+<ul class="list">
+
+<li>
+
+<div class="status">
+
+<div class="status-left">
+<i class="fa-solid fa-heart"></i>
+База даних PostgreSQL
+</div>
+
+<div class="badge success">
+<i class="fa-solid fa-circle-check"></i>
+Успішно
+</div>
+
+</div>
+
+</li>
+
+<li>
+
+<div class="status">
+
+<div class="status-left">
+<i class="fa-regular fa-heart gray"></i>
+Синхронізація API
+</div>
+
+<div class="badge process">
+<i class="fa-solid fa-clock"></i>
+В процесі
+</div>
+
+</div>
+
+</li>
+
+<li>
+
+<div class="status">
+
+<div class="status-left">
+<i class="fa-solid fa-heart"></i>
+Резервне копіювання
+</div>
+
+<div class="badge warning">
+<i class="fa-solid fa-triangle-exclamation"></i>
+Увага
+</div>
+
+</div>
+
+</li>
+
+<li>
+
+<div class="status">
+
+<div class="status-left">
+<i class="fa-regular fa-heart gray"></i>
+Сервер авторизації
+</div>
+
+<div class="badge success">
+<i class="fa-solid fa-circle-check"></i>
+Успішно
+</div>
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</body>
+</html>
